@@ -4,7 +4,7 @@ Presenter deck plus a phone audience page. Guests scan a QR code, join with an o
 
 ## Event
 
-Hagen · 1. Januar 2027 / 1 January 2027. Venue and the other personal `[EDIT: …]` notes are still placeholders.
+Hagen · 1. Januar 2027 / 1 January 2027.
 
 ## Hosting
 

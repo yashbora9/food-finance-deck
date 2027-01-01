@@ -1,4 +1,4 @@
-# Food & Finance — live family deck
+# Finance and Food — live family deck
 
 Presenter deck plus a phone audience page. Guests scan a QR code, join with an optional first name, and answer the question that is open on the big screen.
 

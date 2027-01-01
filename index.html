@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Food &amp; Finance — A Family Evening</title>
+<title>Finance and Food — A Family Evening</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍽️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  FOOD & FINANCE — interactive family deck (first draft)
+  FINANCE AND FOOD — interactive family deck
   Open this file in any modern browser. No build step.
   Keys: ← → / Space / PageUp/Down = navigate · N = speaker notes · F = fullscreen · Home/End
   Touch: swipe left/right, or tap the round arrows.
@@ -21,7 +21,7 @@
 /* extraSlides = spare ready-made slides (piggy-bank count, table-talk cards, planning recipe, oven chapter, coin catcher, 3-jar closing). Move any into slides[] to use it. */
 window.COPY = {
   "lang": "en",
-  "title": "Food & Finance",
+  "title": "Finance and Food",
   "ui": {
     "prev": "Back",
     "next": "Next",
@@ -90,13 +90,13 @@ window.COPY = {
     {
       "type": "cover",
       "course": 0,
-      "title": "Food & Finance",
+      "title": "Finance and Food",
       "sub": "A family evening about money — made simple, served warm.",
       "meta": "Hagen · [EDIT: venue] · 1. Januar 2027 / 1 January 2027",
       "menuTitle": "Tonight's menu",
       "menu": [
         "Starter — let's talk!",
-        "Main — my story",
+        "Main — food memory",
         "Side — rich or wealthy?",
         "From the oven — why prices rise",
         "Dessert — books & a chat"
@@ -268,69 +268,6 @@ window.COPY = {
         "say": "A need is something we must have. A want is something nice to have. Both are okay — needs come first.",
         "cue": "Let a kid sort while the room shouts 'need!' or 'want!'. Enjoy any debate.",
         "min": 3
-      }
-    },
-    {
-      "type": "chapter",
-      "course": 2,
-      "kicker": "Main course",
-      "title": "My own recipe: planning",
-      "lines": [
-        "Hi, I'm Yash. [EDIT: one line about where you're from]",
-        "I came to Germany [EDIT: when / why — keep it short].",
-        "I had big goals — and a plan, step by step."
-      ],
-      "recipe": {
-        "title": "Ingredients",
-        "items": [
-          "1 goal",
-          "1 plan",
-          "lots of patience",
-          "[EDIT: your secret ingredient]"
-        ]
-      },
-      "notes": {
-        "say": "Let me tell you my story — not to sell anything, just to show what planning did for me.",
-        "cue": "Keep it personal and short. Fill in the [EDIT] parts beforehand.",
-        "min": 1
-      }
-    },
-    {
-      "type": "timeline",
-      "course": 2,
-      "title": "My timeline of goals",
-      "sub": "Tap each step — or press the button.",
-      "steps": [
-        {
-          "e": "✈️",
-          "title": "Arriving",
-          "text": "Coming to Germany. [EDIT: when, from where, how the first weeks felt]"
-        },
-        {
-          "e": "🗣️",
-          "title": "Learning German",
-          "text": "Word by word, so I could talk to people in their own language. [EDIT: how you practised / a funny mistake]"
-        },
-        {
-          "e": "💼",
-          "title": "Building a career",
-          "text": "Starting out in financial planning. [EDIT: how you started, one milestone]"
-        },
-        {
-          "e": "🎯",
-          "title": "A goal reached",
-          "text": "[EDIT: one real life goal you reached because you planned for it]"
-        },
-        {
-          "e": "🌱",
-          "title": "What's next",
-          "text": "[EDIT: your next goal]"
-        }
-      ],
-      "notes": {
-        "say": "Each step needed a plan. Learning German wasn't one big jump — it was a little bit every day.",
-        "cue": "Reveal one step at a time. Ask: 'Who here has learned a new language?'",
-        "min": 4
       }
     },
     {
@@ -1168,7 +1105,7 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="emo">🍽️</span> <span class="bt">Food &amp; Finance</span></div>
+    <div class="brand"><span class="emo">🍽️</span> <span class="bt">Finance and Food</span></div>
     <nav id="courses" aria-label="Courses"></nav>
     <div id="counter" aria-live="polite"></div>
   </header>
@@ -1242,7 +1179,7 @@ R.words = s => ({
 
 R.cover = s => ({
   html: `<div class="cover"><div>
-      <h1>Food <span class="amp">&amp;</span><br>Finance</h1>
+      <h1>Finance <span class="amp">&amp;</span><br>Food</h1>
       <p class="lede">${fmt(s.sub)}</p>
       <p class="meta">${fmt(s.meta)}</p>
       <button class="btn go">${fmt(s.cta)}</button>

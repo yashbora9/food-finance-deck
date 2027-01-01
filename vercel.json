@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/join", "destination": "/audience.html" },
+    { "source": "/join/:code", "destination": "/audience.html?s=:code" },
+    { "source": "/present", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Food &amp; Finance — A Family Evening</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍽️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -32,7 +33,24 @@ window.COPY = {
     "reveal": "Tap to reveal",
     "revealNext": "Reveal next step",
     "flip": "Tap to flip",
-    "hint": "← → or swipe · N notes · F fullscreen",
+    "hint": "← → or swipe · N notes · F fullscreen · Q join QR",
+    "joinTitle": "Join on your phone",
+    "joinSub": "Scan the code. No app, no sign-up.",
+    "joinWait": "Start a live session to show the join code.",
+    "participants": "{n} joined",
+    "openQ": "Open for phones",
+    "closeQ": "Close answers",
+    "resetQ": "Reset answers",
+    "newSession": "New session",
+    "moderation": "Kind filter",
+    "showQr": "Show join QR",
+    "hideQr": "Hide QR",
+    "live": "Live",
+    "closed": "Closed",
+    "closest": "Closest guess",
+    "leaderboard": "Quiz stars",
+    "presenterKey": "Presenter key",
+    "unlock": "Unlock presenter",
     "notesTitle": "Speaker notes",
     "say": "Say",
     "cue": "Do",
@@ -74,7 +92,7 @@ window.COPY = {
       "course": 0,
       "title": "Food & Finance",
       "sub": "A family evening about money — made simple, served warm.",
-      "meta": "[EDIT: city · venue · date]",
+      "meta": "Hagen · [EDIT: venue] · 1. Januar 2027 / 1 January 2027",
       "menuTitle": "Tonight's menu",
       "menu": [
         "Starter — let's talk!",
@@ -88,6 +106,17 @@ window.COPY = {
         "say": "Welcome everyone. Tonight is not a lecture — it's a dinner with games. Kids are the stars tonight.",
         "cue": "Point at the menu. Tap 'Let's eat'.",
         "min": 1
+      }
+    },
+    {
+      "type": "join",
+      "course": 0,
+      "title": "Join on your phone",
+      "sub": "Scan the code. No app, no sign-up. A first name is optional.",
+      "notes": {
+        "say": "If you have a phone, scan this. You can answer from your seat. Kids, ask a grown-up if you need help.",
+        "cue": "Leave this slide up while people join. Press Q later to show the code again.",
+        "min": 2
       }
     },
     {
@@ -149,6 +178,19 @@ window.COPY = {
       "notes": {
         "say": "Look at the bars! Spending, saving and sharing are all okay. Planning just means choosing the mix on purpose.",
         "cue": "Optional: kids vote first, then parents. Compare.",
+        "min": 2
+      }
+    },
+    {
+      "type": "words",
+      "course": 1,
+      "title": "What would you save for?",
+      "sub": "One short idea from each phone. There are no wrong answers.",
+      "prompt": "What would you save for?",
+      "placeholder": "A bike, a trip, a gift…",
+      "notes": {
+        "say": "Saving is easier when we know what we are saving for. What would your family save for?",
+        "cue": "Read a few kind answers from the wall. Skip anything the filter hid.",
         "min": 2
       }
     },
@@ -1082,6 +1124,20 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 .qr .contact{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*1.7);font-weight:800}
 .thanksmsg{font-size:calc(var(--u)*2.1);font-weight:800;color:var(--accent);min-height:1.5em;margin-top:calc(var(--u)*1)}
 
+/* live audience */
+#livebar{position:fixed;left:calc(var(--u)*1.2);bottom:calc(var(--u)*6.2);z-index:40;display:flex;gap:.4em;flex-wrap:wrap;align-items:center;max-width:70vw;background:rgba(255,249,236,.94);border:1px solid rgba(31,77,58,.18);border-radius:16px;padding:.4em .55em;box-shadow:var(--shadow);font-weight:800;font-size:calc(var(--u)*1.15)}
+#livebar button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:.35em .7em;font-weight:800}
+#livebar.guest button[data-op=open],#livebar.guest button[data-op=close],#livebar.guest button[data-op=reset],#livebar.guest button[data-op=mod],#livebar.guest button[data-op=new]{display:none}
+#qroverlay,#unlock{position:fixed;inset:0;background:rgba(43,33,24,.45);z-index:70;display:grid;place-items:center}
+#qroverlay[hidden],#unlock[hidden],#livebar[hidden]{display:none}
+.qrcard{background:var(--paper);border-radius:24px;padding:22px;text-align:center;box-shadow:var(--shadow);min-width:min(92vw,360px)}
+.qrcard canvas,.joinqr{background:#fff;border-radius:12px}
+.joincode{font-family:var(--head);font-size:calc(var(--u)*3.2);color:var(--green);margin:.2em 0}
+.joinwrap{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*3);align-items:center;width:min(100%,calc(var(--u)*100))}
+.livewall{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin-top:calc(var(--u)*1);max-width:calc(var(--u)*100)}
+.wordchip{background:#fff;border-radius:999px;padding:.35em .8em;font-weight:800;box-shadow:var(--shadow)}
+@media (max-width:700px){.joinwrap{grid-template-columns:1fr}#livebar{max-width:96vw;bottom:calc(var(--u)*7)}}
+
 /* closing */
 .jars{display:flex;gap:calc(var(--u)*4);justify-content:center;margin:calc(var(--u)*1) 0}
 .jar{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5);padding:0}
@@ -1174,6 +1230,16 @@ function wireFlips(el, onFlip){
 /* renderers: (slide) -> {html, init(el) -> {enter, leave}?} */
 const R = {};
 
+R.join = s => ({
+  html: `<h2 class="title">${fmt(s.title)}</h2><p class="sub">${fmt(s.sub)}</p>
+    <div class="joinwrap"><canvas class="joinqr" width="280" height="280" aria-label="Join QR"></canvas>
+    <div><p class="joincode">----</p><p class="joinurl"></p><p class="total joinwait">${fmt(U.joinWait)}</p></div></div>`
+});
+
+R.words = s => ({
+  html: `<h2 class="title">${fmt(s.title)}</h2><p class="sub">${fmt(s.sub)}</p><div class="livewall"><p>Waiting for ideas…</p></div>`
+});
+
 R.cover = s => ({
   html: `<div class="cover"><div>
       <h1>Food <span class="amp">&amp;</span><br>Finance</h1>
@@ -1233,8 +1299,8 @@ R.sort = s => ({
    <div class="fb" aria-live="polite"></div>
    <div class="row"><button class="btn ghost reset">${fmt(U.reset)}</button></div></div>`,
   init(el){
-    const tray = $('.tray', el), fb = $('.fb', el); let sel = null, placed = 0, justDragged = false;
-    const binLabel = id => s.bins.find(b => b.id === id).label;
+    const tray = $('.tray', el), fb = $('.fb', el); let sel = null, placed = 0;
+    const binLabel = id => (s.bins.find(b => b.id === id) || {}).label || id;
     function build(){
       tray.innerHTML = ''; $$('.drop', el).forEach(d => d.innerHTML = ''); placed = 0; sel = null; fb.innerHTML = '';
       shuffle(s.items.map((it,k) => k)).forEach(k => { const it = s.items[k];
@@ -1242,32 +1308,74 @@ R.sort = s => ({
     }
     function select(c){ if (sel) sel.classList.remove('sel'); sel = (sel === c) ? null : c; if (sel) sel.classList.add('sel'); }
     function place(c, binId){
-      const it = s.items[+c.dataset.k], ok = it.bin === binId || it.bin === 'both', target = ok ? binId : it.bin;
+      if (!c || c.classList.contains('placed') || !binId) return;
+      const it = s.items[+c.dataset.k]; if (!it) return;
+      const ok = it.bin === binId || it.bin === 'both', target = ok ? binId : it.bin;
       c.classList.remove('sel'); sel = null; c.classList.add('placed'); c.setAttribute('tabindex','-1');
-      $(`.bin[data-bin="${target}"] .drop`, el).appendChild(c); bump(c);
+      const drop = $(`.bin[data-bin="${target}"] .drop`, el); if (drop) drop.appendChild(c); bump(c);
       fb.innerHTML = ok ? `<span class="emo">✅</span> ${fmt(it.label)}: ${fmt(it.why)}` : `<span class="emo">🤔</span> ${fmt(tpl(s.gentle, {bin: binLabel(target)}))} ${fmt(it.why)}`;
       if (!ok) wig($(`.bin[data-bin="${target}"]`, el));
       if (++placed === s.items.length) setTimeout(() => { fb.innerHTML = fmt(s.done); confetti(); }, 1200);
     }
-    function binAt(x, y){ return document.elementsFromPoint(x, y).find(n => n.classList && n.classList.contains('bin') && el.contains(n)) || null; }
+    function binAt(x, y){
+      const stack = document.elementsFromPoint(x, y);
+      for (const n of stack) {
+        const bin = n.closest && n.closest('.bin');
+        if (bin && el.contains(bin)) return bin;
+      }
+      return null;
+    }
     function wire(c){
-      let sx = null, sy = 0, drag = false, ghost = null, pid = null;
-      c.addEventListener('click', () => { if (justDragged) { justDragged = false; return; } if (!c.classList.contains('placed')) select(c); });
-      c.addEventListener('pointerdown', e => { if (c.classList.contains('placed')) return; sx = e.clientX; sy = e.clientY; drag = false; pid = e.pointerId; try { c.setPointerCapture(pid); } catch(_){} });
+      let sx = null, sy = 0, drag = false, ghost = null, pid = null, pointerType = 'mouse';
+      const clearGhost = () => { if (ghost) ghost.remove(); ghost = null; c.style.opacity = ''; $$('.bin', el).forEach(b => b.classList.remove('hot')); };
+      c.addEventListener('click', e => {
+        if (e.detail !== 0) { e.preventDefault(); return; }
+        if (!c.classList.contains('placed')) select(c);
+      });
+      c.addEventListener('pointerdown', e => {
+        if (c.classList.contains('placed')) return;
+        sx = e.clientX; sy = e.clientY; drag = false; pid = e.pointerId; pointerType = e.pointerType || 'mouse';
+        try { c.setPointerCapture(pid); } catch(_){}
+      });
       c.addEventListener('pointermove', e => {
         if (pid !== e.pointerId || sx == null) return;
-        if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) { drag = true; ghost = c.cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('sel'); document.body.appendChild(ghost); c.style.opacity = .35; }
-        if (drag) { ghost.style.left = (e.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (e.clientY - ghost.offsetHeight/2) + 'px';
-          const t = binAt(e.clientX, e.clientY); $$('.bin', el).forEach(b => b.classList.toggle('hot', b === t)); }
+        const thresh = pointerType === 'mouse' ? 10 : 16;
+        if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > thresh) {
+          drag = true; ghost = c.cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('sel');
+          document.body.appendChild(ghost); c.style.opacity = .35;
+        }
+        if (drag) {
+          e.preventDefault();
+          ghost.style.left = (e.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (e.clientY - ghost.offsetHeight/2) + 'px';
+          const t = binAt(e.clientX, e.clientY); $$('.bin', el).forEach(b => b.classList.toggle('hot', b === t));
+        }
       });
-      const end = e => { if (pid !== e.pointerId) return; pid = null; sx = null;
-        if (drag) { const t = binAt(e.clientX, e.clientY); if (ghost) ghost.remove(); ghost = null; c.style.opacity = ''; $$('.bin', el).forEach(b => b.classList.remove('hot'));
-          justDragged = true; setTimeout(() => { justDragged = false; }, 60); if (t) place(c, t.dataset.bin); }
-        drag = false; };
+      const end = e => {
+        if (pid !== e.pointerId) return;
+        const wasDrag = drag, x = e.clientX, y = e.clientY;
+        pid = null; sx = null; drag = false;
+        try { if (c.hasPointerCapture && c.hasPointerCapture(e.pointerId)) c.releasePointerCapture(e.pointerId); } catch(_){}
+        if (wasDrag) {
+          const t = binAt(x, y); clearGhost();
+          if (t) place(c, t.dataset.bin);
+          else if (!c.classList.contains('placed')) select(c);
+        } else if (!c.classList.contains('placed')) {
+          select(c);
+        }
+      };
       c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
     }
-    $$('.bin', el).forEach(b => { const act = () => { if (sel) place(sel, b.dataset.bin); else wig(tray); };
-      b.addEventListener('click', act); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(); } }); });
+    $$('.bin', el).forEach(b => {
+      let fromPointer = false;
+      const act = () => { if (sel) place(sel, b.dataset.bin); else wig(tray); };
+      b.addEventListener('pointerup', () => {
+        fromPointer = true;
+        act();
+        setTimeout(() => { fromPointer = false; }, 500);
+      });
+      b.addEventListener('click', () => { if (fromPointer) { fromPointer = false; return; } act(); });
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(); } });
+    });
     $('.reset', el).addEventListener('click', build);
     build();
   }
@@ -1407,6 +1515,7 @@ R.quiz = s => ({
     function render(){
       if (i >= s.qs.length) { box.innerHTML = `<div class="q">${fmt(tpl(s.final, {s: score, t: s.qs.length}))}</div><div class="row"><button class="btn again">${fmt(U.again)}</button></div>`; confetti(); $('.again', box).addEventListener('click', () => { i = 0; score = 0; render(); }); return; }
       const q = s.qs[i]; let answered = false;
+      box.dataset.qi = String(i);
       box.innerHTML = `<div class="qn">${i+1} / ${s.qs.length}</div><div class="q">${fmt(q.q)}</div><div class="opts">${q.a.map((a,k) => `<button data-k="${k}">${fmt(a)}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div><div class="row nx" style="visibility:hidden"><button class="btn">${fmt(U.nextQ)} →</button></div>`;
       $$('.opts button', box).forEach(b => b.addEventListener('click', () => { if (answered) return; answered = true; const k = +b.dataset.k, ok = k === q.c;
         $$('.opts button', box)[q.c].classList.add('right'); if (!ok) { b.classList.add('wrong'); wig(b); } else { score++; confetti(); bump(b); }
@@ -1502,8 +1611,10 @@ deck.addEventListener('touchend', e => { if (tx == null) return; const p = e.cha
 window.addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (h) go(h - 1); });
 window.addEventListener('resize', () => { cv.width = innerWidth; cv.height = innerHeight; });
 go((parseInt(location.hash.slice(1), 10) || 1) - 1);
-window.__deck = { go, get cur(){ return cur; }, N };
+window.__deck = { go, get cur(){ return cur; }, N, slides: S };
 })();
 </script>
+<script src="qrcode.js"></script>
+<script src="live.js"></script>
 </body>
 </html>

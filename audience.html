@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join · Food &amp; Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF3E3;--paper:#FFF9EC;--ink:#2B2118;--ink2:#5A4636;--green:#1F4D3A;--terra:#C8603E;--mustard:#E0A526}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+body{padding:18px 16px 32px;background-image:radial-gradient(ellipse at 50% 0,rgba(255,252,243,.95),rgba(250,243,227,0) 60%)}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;color:var(--green);margin:0 0 8px}
+h1{font-size:1.8rem}
+p{margin:0 0 12px;font-weight:700;color:var(--ink2)}
+.card{background:var(--paper);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(60,40,20,.12);border:1px solid rgba(120,90,50,.12)}
+label{display:block;font-weight:800;margin:10px 0 6px}
+input,button,textarea{font:inherit}
+input,textarea{width:100%;border:2px solid rgba(90,70,54,.2);border-radius:16px;padding:14px 14px;font-size:1.15rem;background:#fff}
+button{border:0;border-radius:999px;background:var(--green);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem;padding:14px 18px;width:100%;min-height:56px}
+button.opt{background:#fff;color:var(--ink);border:3px solid rgba(120,90,50,.18);border-radius:18px;text-align:left;margin:8px 0;display:flex;gap:10px;align-items:center}
+button.opt.on{border-color:var(--mustard);background:#FFF4D6}
+.muted{font-size:.95rem}
+.ok{color:var(--green);font-weight:800;min-height:1.4em}
+.err{color:#9E2B1E;font-weight:800}
+input[type=range]{width:100%;height:42px}
+.guess{font-family:Fredoka,sans-serif;font-size:2.4rem;text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+  <h1>Food &amp; Finance</h1>
+  <p>Answer from your seat. You can change your mind.</p>
+  <div id="join" class="card">
+    <label for="code">Session code</label>
+    <input id="code" maxlength="4" autocapitalize="characters" autocomplete="off">
+    <label for="nick">First name or table <span class="muted">(optional)</span></label>
+    <input id="nick" maxlength="24" placeholder="Optional">
+    <p></p>
+    <button id="go">Join</button>
+    <p id="joinMsg" class="err"></p>
+  </div>
+  <div id="play" class="card" hidden>
+    <p id="who" class="muted"></p>
+    <h2 id="qtitle">Waiting for the next question…</h2>
+    <p id="qsub"></p>
+    <div id="answer"></div>
+    <p id="status" class="ok"></p>
+  </div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const deviceId = localStorage.ffDevice || (localStorage.ffDevice = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32));
+  let code = (params.get("s") || params.get("code") || localStorage.ffCode || "").toUpperCase();
+  let nick = localStorage.ffNick || "";
+  let lastQ = "";
+  $("code").value = code;
+  $("nick").value = nick;
+
+  async function api(payload){
+    const res = await fetch("/api/live", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Could not reach the room");
+    return data;
+  }
+
+  async function join(){
+    code = $("code").value.trim().toUpperCase();
+    nick = $("nick").value.trim();
+    $("joinMsg").textContent = "";
+    try {
+      const data = await api({ action: "join", code, deviceId, nick });
+      localStorage.ffCode = code; localStorage.ffNick = nick;
+      $("join").hidden = true; $("play").hidden = false;
+      $("who").textContent = (data.nick || "Guest") + " · " + data.participants + " joined";
+      poll();
+    } catch (e) { $("joinMsg").textContent = e.message; }
+  }
+
+  function render(state){
+    const q = state.question;
+    $("who").textContent = (nick || "Guest") + " · " + state.participants + " joined";
+    if (!q) {
+      $("qtitle").textContent = "Waiting for the next question…";
+      $("qsub").textContent = "Keep this page open.";
+      $("answer").innerHTML = "";
+      lastQ = "";
+      return;
+    }
+    $("qtitle").textContent = q.title;
+    $("qsub").textContent = q.status === "open" ? (q.sub || "Tap your answer.") : "Answers are closed.";
+    const key = q.id + ":" + q.status + ":" + String(state.mine);
+    if (key === lastQ && $("answer").childNodes.length) return;
+    lastQ = key;
+    const box = $("answer");
+    box.innerHTML = "";
+    if (q.type === "poll" || q.type === "quiz") {
+      (q.options || []).forEach((o, i) => {
+        const b = document.createElement("button");
+        b.className = "opt" + (state.mine === i ? " on" : "");
+        b.innerHTML = "<span>" + (o.e || "") + "</span><span>" + (o.label || o) + "</span>";
+        b.disabled = q.status !== "open";
+        b.onclick = () => send(i);
+        box.appendChild(b);
+      });
+    } else if (q.type === "price") {
+      const wrap = document.createElement("div");
+      const guess = document.createElement("div");
+      guess.className = "guess";
+      const rng = document.createElement("input");
+      rng.type = "range"; rng.min = 0; rng.max = q.max || 10; rng.step = 0.1;
+      rng.value = state.mine != null ? state.mine : Math.round((q.max || 10) * 5) / 10;
+      guess.textContent = "€" + Number(rng.value).toFixed(2);
+      rng.oninput = () => { guess.textContent = "€" + Number(rng.value).toFixed(2); };
+      const btn = document.createElement("button");
+      btn.textContent = state.mine != null ? "Update my guess" : "Send my guess";
+      btn.disabled = q.status !== "open";
+      btn.onclick = () => send(Number(rng.value));
+      wrap.append(guess, rng, btn);
+      box.appendChild(wrap);
+    } else if (q.type === "text") {
+      const ta = document.createElement("textarea");
+      ta.rows = 3; ta.maxLength = 80; ta.placeholder = q.placeholder || "Your idea";
+      ta.value = state.mine || "";
+      const btn = document.createElement("button");
+      btn.textContent = state.mine ? "Update my idea" : "Send my idea";
+      btn.disabled = q.status !== "open";
+      btn.onclick = () => send(ta.value);
+      box.append(ta, btn);
+    }
+    if (state.mine != null && state.mine !== "") $("status").textContent = "Saved. You can change it while the question is open.";
+  }
+
+  async function send(value){
+    $("status").textContent = "";
+    try {
+      await api({ action: "answer", code, deviceId, nick, value });
+      $("status").textContent = "Saved. You can change it while the question is open.";
+      lastQ = "";
+      pollOnce();
+    } catch (e) { $("status").textContent = e.message; $("status").className = "err"; }
+  }
+
+  async function pollOnce(){
+    try {
+      const state = await api({ action: "state", code, deviceId });
+      $("status").className = "ok";
+      render(state);
+    } catch (e) {
+      $("qsub").textContent = e.message;
+    }
+  }
+  function poll(){ pollOnce(); setInterval(pollOnce, 1200); }
+
+  $("go").onclick = join;
+  if (code) $("code").value = code;
+})();
+</script>
+</body>
+</html>

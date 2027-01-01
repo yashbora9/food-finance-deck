@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Food &amp; Finance — A Family Evening</title>
+<title>Finance and Food — A Family Evening</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🍽️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
-  FOOD & FINANCE — interactive family deck (first draft)
+  FINANCE AND FOOD — interactive family deck
   Open this file in any modern browser. No build step.
   Keys: ← → / Space / PageUp/Down = navigate · N = speaker notes · F = fullscreen · Home/End
   Touch: swipe left/right, or tap the round arrows.
   ALL TEXT lives in window.COPY (first script block below) — translate there.
-  Yellow dashed [EDIT: …] boxes = Yash fills in personal specifics before the event.
 -->
 <script>
 /*COPY-START*/
 /* extraSlides = spare ready-made slides (piggy-bank count, table-talk cards, planning recipe, oven chapter, coin catcher, 3-jar closing). Move any into slides[] to use it. */
 window.COPY = {
   "lang": "en",
-  "title": "Food & Finance",
+  "title": "Finance and Food",
   "ui": {
     "prev": "Back",
     "next": "Next",
@@ -32,7 +32,24 @@ window.COPY = {
     "reveal": "Tap to reveal",
     "revealNext": "Reveal next step",
     "flip": "Tap to flip",
-    "hint": "← → or swipe · N notes · F fullscreen",
+    "hint": "← → or swipe · N notes · F fullscreen · Q join QR",
+    "joinTitle": "Join on your phone",
+    "joinSub": "Scan the code. No app, no sign-up.",
+    "joinWait": "Start a live session to show the join code.",
+    "participants": "{n} joined",
+    "openQ": "Open for phones",
+    "closeQ": "Close answers",
+    "resetQ": "Reset answers",
+    "newSession": "New session",
+    "moderation": "Kind filter",
+    "showQr": "Show join QR",
+    "hideQr": "Hide QR",
+    "live": "Live",
+    "closed": "Closed",
+    "closest": "Closest guess",
+    "leaderboard": "Quiz stars",
+    "presenterKey": "Presenter key",
+    "unlock": "Unlock presenter",
     "notesTitle": "Speaker notes",
     "say": "Say",
     "cue": "Do",
@@ -72,13 +89,13 @@ window.COPY = {
     {
       "type": "cover",
       "course": 0,
-      "title": "Food & Finance",
+      "title": "Finance and Food",
       "sub": "A family evening about money — made simple, served warm.",
-      "meta": "[EDIT: city · venue · date]",
+      "meta": "Hagen · 1. Januar 2027 / 1 January 2027",
       "menuTitle": "Tonight's menu",
       "menu": [
         "Starter — let's talk!",
-        "Main — my story",
+        "Main — food memory",
         "Side — rich or wealthy?",
         "From the oven — why prices rise",
         "Dessert — books & a chat"
@@ -88,6 +105,17 @@ window.COPY = {
         "say": "Welcome everyone. Tonight is not a lecture — it's a dinner with games. Kids are the stars tonight.",
         "cue": "Point at the menu. Tap 'Let's eat'.",
         "min": 1
+      }
+    },
+    {
+      "type": "join",
+      "course": 0,
+      "title": "Join on your phone",
+      "sub": "Scan the code. No app, no sign-up. A first name is optional.",
+      "notes": {
+        "say": "If you have a phone, scan this. You can answer from your seat. Kids, ask a grown-up if you need help.",
+        "cue": "Leave this slide up while people join. Press Q later to show the code again.",
+        "min": 2
       }
     },
     {
@@ -149,6 +177,19 @@ window.COPY = {
       "notes": {
         "say": "Look at the bars! Spending, saving and sharing are all okay. Planning just means choosing the mix on purpose.",
         "cue": "Optional: kids vote first, then parents. Compare.",
+        "min": 2
+      }
+    },
+    {
+      "type": "words",
+      "course": 1,
+      "title": "What would you save for?",
+      "sub": "One short idea from each phone. There are no wrong answers.",
+      "prompt": "What would you save for?",
+      "placeholder": "A bike, a trip, a gift…",
+      "notes": {
+        "say": "Saving is easier when we know what we are saving for. What would your family save for?",
+        "cue": "Read a few kind answers from the wall. Skip anything the filter hid.",
         "min": 2
       }
     },
@@ -226,69 +267,6 @@ window.COPY = {
         "say": "A need is something we must have. A want is something nice to have. Both are okay — needs come first.",
         "cue": "Let a kid sort while the room shouts 'need!' or 'want!'. Enjoy any debate.",
         "min": 3
-      }
-    },
-    {
-      "type": "chapter",
-      "course": 2,
-      "kicker": "Main course",
-      "title": "My own recipe: planning",
-      "lines": [
-        "Hi, I'm Yash. [EDIT: one line about where you're from]",
-        "I came to Germany [EDIT: when / why — keep it short].",
-        "I had big goals — and a plan, step by step."
-      ],
-      "recipe": {
-        "title": "Ingredients",
-        "items": [
-          "1 goal",
-          "1 plan",
-          "lots of patience",
-          "[EDIT: your secret ingredient]"
-        ]
-      },
-      "notes": {
-        "say": "Let me tell you my story — not to sell anything, just to show what planning did for me.",
-        "cue": "Keep it personal and short. Fill in the [EDIT] parts beforehand.",
-        "min": 1
-      }
-    },
-    {
-      "type": "timeline",
-      "course": 2,
-      "title": "My timeline of goals",
-      "sub": "Tap each step — or press the button.",
-      "steps": [
-        {
-          "e": "✈️",
-          "title": "Arriving",
-          "text": "Coming to Germany. [EDIT: when, from where, how the first weeks felt]"
-        },
-        {
-          "e": "🗣️",
-          "title": "Learning German",
-          "text": "Word by word, so I could talk to people in their own language. [EDIT: how you practised / a funny mistake]"
-        },
-        {
-          "e": "💼",
-          "title": "Building a career",
-          "text": "Starting out in financial planning. [EDIT: how you started, one milestone]"
-        },
-        {
-          "e": "🎯",
-          "title": "A goal reached",
-          "text": "[EDIT: one real life goal you reached because you planned for it]"
-        },
-        {
-          "e": "🌱",
-          "title": "What's next",
-          "text": "[EDIT: your next goal]"
-        }
-      ],
-      "notes": {
-        "say": "Each step needed a plan. Learning German wasn't one big jump — it was a little bit every day.",
-        "cue": "Reveal one step at a time. Ask: 'Who here has learned a new language?'",
-        "min": 4
       }
     },
     {
@@ -573,12 +551,6 @@ window.COPY = {
           "c": "#B5532F",
           "kids": true,
           "back": "For kids: Brother and Sister Bear learn about earning and saving."
-        },
-        {
-          "t": "[EDIT: your favourite book]",
-          "a": "[EDIT: author]",
-          "c": "#6B4F7A",
-          "back": "[EDIT: why you love it — one line]"
         }
       ],
       "kidsTag": "For kids",
@@ -586,26 +558,6 @@ window.COPY = {
         "say": "If you like reading, here are a few classics. One is for the kids!",
         "cue": "Flip 2–3 books. Offer to share the list afterwards.",
         "min": 2
-      }
-    },
-    {
-      "type": "cta",
-      "course": 5,
-      "title": "Want to plan your family's own recipe?",
-      "lead": "Let's have a relaxed one-on-one chat. No pressure.",
-      "points": [
-        "☕ We talk about *your* goals — big or small.",
-        "🧒 Kids welcome — they often have the best ideas.",
-        "🤝 You decide what happens next. Or nothing at all."
-      ],
-      "qr": "[EDIT: QR code to booking page]",
-      "contact": "[EDIT: your name · phone / email · booking link]",
-      "button": "🙋 I'm curious!",
-      "thanks": "Lovely! Come say hi after dessert — or scan the code. 😊",
-      "notes": {
-        "say": "If you'd like to talk about your own goals, I'm happy to sit with you — relaxed, no pressure, no obligation.",
-        "cue": "Keep it soft. Show the QR, then move on.",
-        "min": 1
       }
     }
   ],
@@ -696,7 +648,7 @@ window.COPY = {
           "text": "Habits + patience."
         }
       ],
-      "foot": "Example from my life: [EDIT: one short real example]",
+      "foot": "Planning is small steps, one by one.",
       "notes": {
         "say": "Planning is like cooking. You don't start without knowing the dish, and you check the fridge first.",
         "cue": "Ask the kids: 'What dish would YOU choose as a goal?'",
@@ -797,7 +749,6 @@ body{
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:calc(var(--u)*.35) solid var(--mustard);outline-offset:3px}
 .emo{font-family:var(--emoji);line-height:1}
-mark.edit{background:#FFE08A;color:#5A3A00;border:2px dashed #C98A00;border-radius:.4em;padding:0 .25em;font-weight:800;font-size:.85em}
 em{font-style:normal;color:var(--accent);font-weight:800}
 
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
@@ -1060,7 +1011,7 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 .quiz .qfb{min-height:calc(var(--u)*3.2);font-size:calc(var(--u)*2.1);font-weight:800;margin-top:calc(var(--u)*1.2)}
 
 /* books */
-.books{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.8);width:100%;max-width:calc(var(--u)*112)}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.8);width:100%;max-width:calc(var(--u)*112)}
 .books .flipc{min-height:calc(var(--u)*29);position:relative}
 .books .f{background:var(--bc);border-radius:calc(var(--u)*.6) var(--r) var(--r) calc(var(--u)*.6);box-shadow:inset calc(var(--u)*1) 0 0 rgba(0,0,0,.18),var(--shadow);justify-content:space-between;padding:calc(var(--u)*2) calc(var(--u)*1.2) calc(var(--u)*1.4) calc(var(--u)*2.2)}
 .books .f .bt{font-family:var(--head);font-weight:700;font-size:calc(var(--u)*2.1);line-height:1.12}
@@ -1071,16 +1022,19 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 .books .b .bt{font-family:var(--head);font-weight:700;font-size:calc(var(--u)*1.6);color:var(--accent);margin-bottom:.5em}
 .kidtag{position:absolute;top:calc(var(--u)*-1.2);right:calc(var(--u)*-.8);z-index:3;background:var(--mustard);color:var(--ink);font-weight:800;font-size:calc(var(--u)*1.4);padding:.15em .6em;border-radius:99px;transform:rotate(8deg);box-shadow:var(--shadow)}
 
-/* cta */
-.cta{display:grid;grid-template-columns:1.5fr 1fr;gap:calc(var(--u)*4);width:100%;max-width:calc(var(--u)*108);align-items:center}
-.cta .title{text-align:left}
-.cta .lead{font-size:calc(var(--u)*2.6);font-weight:800;color:var(--ink);margin:0 0 calc(var(--u)*1.4)}
-.cta ul{list-style:none;padding:0;margin:0 0 calc(var(--u)*2)}
-.cta li{font-size:calc(var(--u)*2.1);font-weight:700;margin:calc(var(--u)*.7) 0}
-.qr{padding:calc(var(--u)*2);text-align:center;transform:rotate(1.5deg)}
-.qr .box{aspect-ratio:1;border:calc(var(--u)*.4) dashed var(--accent);border-radius:var(--r);display:grid;place-items:center;padding:calc(var(--u)*1.4);background:repeating-linear-gradient(45deg,#fff 0 10px,#FBF3E4 10px 20px);font-size:calc(var(--u)*1.8);font-weight:800}
-.qr .contact{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*1.7);font-weight:800}
-.thanksmsg{font-size:calc(var(--u)*2.1);font-weight:800;color:var(--accent);min-height:1.5em;margin-top:calc(var(--u)*1)}
+/* live audience */
+#livebar{position:fixed;left:calc(var(--u)*1.2);bottom:calc(var(--u)*6.2);z-index:40;display:flex;gap:.4em;flex-wrap:wrap;align-items:center;max-width:70vw;background:rgba(255,249,236,.94);border:1px solid rgba(31,77,58,.18);border-radius:16px;padding:.4em .55em;box-shadow:var(--shadow);font-weight:800;font-size:calc(var(--u)*1.15)}
+#livebar button{border:0;background:var(--green);color:#fff;border-radius:999px;padding:.35em .7em;font-weight:800}
+#livebar.guest button[data-op=open],#livebar.guest button[data-op=close],#livebar.guest button[data-op=reset],#livebar.guest button[data-op=mod],#livebar.guest button[data-op=new]{display:none}
+#qroverlay,#unlock{position:fixed;inset:0;background:rgba(43,33,24,.45);z-index:70;display:grid;place-items:center}
+#qroverlay[hidden],#unlock[hidden],#livebar[hidden]{display:none}
+.qrcard{background:var(--paper);border-radius:24px;padding:22px;text-align:center;box-shadow:var(--shadow);min-width:min(92vw,360px)}
+.qrcard canvas,.joinqr{background:#fff;border-radius:12px}
+.joincode{font-family:var(--head);font-size:calc(var(--u)*3.2);color:var(--green);margin:.2em 0}
+.joinwrap{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*3);align-items:center;width:min(100%,calc(var(--u)*100))}
+.livewall{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin-top:calc(var(--u)*1);max-width:calc(var(--u)*100)}
+.wordchip{background:#fff;border-radius:999px;padding:.35em .8em;font-weight:800;box-shadow:var(--shadow)}
+@media (max-width:700px){.joinwrap{grid-template-columns:1fr}#livebar{max-width:96vw;bottom:calc(var(--u)*7)}}
 
 /* closing */
 .jars{display:flex;gap:calc(var(--u)*4);justify-content:center;margin:calc(var(--u)*1) 0}
@@ -1096,7 +1050,7 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 
 @media (orientation:portrait){
   .slide{justify-content:flex-start;padding-top:calc(var(--u)*2);padding-left:calc(var(--u)*2.5);padding-right:calc(var(--u)*2.5)}
-  .t-cover .cover,.t-chapter .chap,.cta,.price,.pair{grid-template-columns:1fr}
+  .t-cover .cover,.t-chapter .chap,.price,.pair{grid-template-columns:1fr}
   .qcards,.steps,.books{grid-template-columns:1fr 1fr}
   .mem{grid-template-columns:repeat(4,calc(var(--u)*12))}
   .hands{flex-direction:column}
@@ -1112,7 +1066,7 @@ input[type=range]::-moz-range-thumb{width:calc(var(--u)*5.2);height:calc(var(--u
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="emo">🍽️</span> <span class="bt">Food &amp; Finance</span></div>
+    <div class="brand"><span class="emo">🍽️</span> <span class="bt">Finance and Food</span></div>
     <nav id="courses" aria-label="Courses"></nav>
     <div id="counter" aria-live="polite"></div>
   </header>
@@ -1133,7 +1087,7 @@ const C = window.COPY, U = C.ui, S = C.slides, N = S.length;
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = s => esc(s).replace(/\[EDIT:([^\]]*)\]/g, '<mark class="edit">[EDIT:$1]</mark>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const fmt = s => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const plain = s => String(s).replace(/\*/g, '');
 const tpl = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] != null ? o[k] : '');
 const eur = v => '€' + v.toFixed(2);
@@ -1174,9 +1128,19 @@ function wireFlips(el, onFlip){
 /* renderers: (slide) -> {html, init(el) -> {enter, leave}?} */
 const R = {};
 
+R.join = s => ({
+  html: `<h2 class="title">${fmt(s.title)}</h2><p class="sub">${fmt(s.sub)}</p>
+    <div class="joinwrap"><canvas class="joinqr" width="280" height="280" aria-label="Join QR"></canvas>
+    <div><p class="joincode">----</p><p class="joinurl"></p><p class="total joinwait">${fmt(U.joinWait)}</p></div></div>`
+});
+
+R.words = s => ({
+  html: `<h2 class="title">${fmt(s.title)}</h2><p class="sub">${fmt(s.sub)}</p><div class="livewall"><p>Waiting for ideas…</p></div>`
+});
+
 R.cover = s => ({
   html: `<div class="cover"><div>
-      <h1>Food <span class="amp">&amp;</span><br>Finance</h1>
+      <h1>Finance <span class="amp">&amp;</span><br>Food</h1>
       <p class="lede">${fmt(s.sub)}</p>
       <p class="meta">${fmt(s.meta)}</p>
       <button class="btn go">${fmt(s.cta)}</button>
@@ -1233,8 +1197,8 @@ R.sort = s => ({
    <div class="fb" aria-live="polite"></div>
    <div class="row"><button class="btn ghost reset">${fmt(U.reset)}</button></div></div>`,
   init(el){
-    const tray = $('.tray', el), fb = $('.fb', el); let sel = null, placed = 0, justDragged = false;
-    const binLabel = id => s.bins.find(b => b.id === id).label;
+    const tray = $('.tray', el), fb = $('.fb', el); let sel = null, placed = 0;
+    const binLabel = id => (s.bins.find(b => b.id === id) || {}).label || id;
     function build(){
       tray.innerHTML = ''; $$('.drop', el).forEach(d => d.innerHTML = ''); placed = 0; sel = null; fb.innerHTML = '';
       shuffle(s.items.map((it,k) => k)).forEach(k => { const it = s.items[k];
@@ -1242,32 +1206,74 @@ R.sort = s => ({
     }
     function select(c){ if (sel) sel.classList.remove('sel'); sel = (sel === c) ? null : c; if (sel) sel.classList.add('sel'); }
     function place(c, binId){
-      const it = s.items[+c.dataset.k], ok = it.bin === binId || it.bin === 'both', target = ok ? binId : it.bin;
+      if (!c || c.classList.contains('placed') || !binId) return;
+      const it = s.items[+c.dataset.k]; if (!it) return;
+      const ok = it.bin === binId || it.bin === 'both', target = ok ? binId : it.bin;
       c.classList.remove('sel'); sel = null; c.classList.add('placed'); c.setAttribute('tabindex','-1');
-      $(`.bin[data-bin="${target}"] .drop`, el).appendChild(c); bump(c);
+      const drop = $(`.bin[data-bin="${target}"] .drop`, el); if (drop) drop.appendChild(c); bump(c);
       fb.innerHTML = ok ? `<span class="emo">✅</span> ${fmt(it.label)}: ${fmt(it.why)}` : `<span class="emo">🤔</span> ${fmt(tpl(s.gentle, {bin: binLabel(target)}))} ${fmt(it.why)}`;
       if (!ok) wig($(`.bin[data-bin="${target}"]`, el));
       if (++placed === s.items.length) setTimeout(() => { fb.innerHTML = fmt(s.done); confetti(); }, 1200);
     }
-    function binAt(x, y){ return document.elementsFromPoint(x, y).find(n => n.classList && n.classList.contains('bin') && el.contains(n)) || null; }
+    function binAt(x, y){
+      const stack = document.elementsFromPoint(x, y);
+      for (const n of stack) {
+        const bin = n.closest && n.closest('.bin');
+        if (bin && el.contains(bin)) return bin;
+      }
+      return null;
+    }
     function wire(c){
-      let sx = null, sy = 0, drag = false, ghost = null, pid = null;
-      c.addEventListener('click', () => { if (justDragged) { justDragged = false; return; } if (!c.classList.contains('placed')) select(c); });
-      c.addEventListener('pointerdown', e => { if (c.classList.contains('placed')) return; sx = e.clientX; sy = e.clientY; drag = false; pid = e.pointerId; try { c.setPointerCapture(pid); } catch(_){} });
+      let sx = null, sy = 0, drag = false, ghost = null, pid = null, pointerType = 'mouse';
+      const clearGhost = () => { if (ghost) ghost.remove(); ghost = null; c.style.opacity = ''; $$('.bin', el).forEach(b => b.classList.remove('hot')); };
+      c.addEventListener('click', e => {
+        if (e.detail !== 0) { e.preventDefault(); return; }
+        if (!c.classList.contains('placed')) select(c);
+      });
+      c.addEventListener('pointerdown', e => {
+        if (c.classList.contains('placed')) return;
+        sx = e.clientX; sy = e.clientY; drag = false; pid = e.pointerId; pointerType = e.pointerType || 'mouse';
+        try { c.setPointerCapture(pid); } catch(_){}
+      });
       c.addEventListener('pointermove', e => {
         if (pid !== e.pointerId || sx == null) return;
-        if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) { drag = true; ghost = c.cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('sel'); document.body.appendChild(ghost); c.style.opacity = .35; }
-        if (drag) { ghost.style.left = (e.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (e.clientY - ghost.offsetHeight/2) + 'px';
-          const t = binAt(e.clientX, e.clientY); $$('.bin', el).forEach(b => b.classList.toggle('hot', b === t)); }
+        const thresh = pointerType === 'mouse' ? 10 : 16;
+        if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > thresh) {
+          drag = true; ghost = c.cloneNode(true); ghost.classList.add('ghost'); ghost.classList.remove('sel');
+          document.body.appendChild(ghost); c.style.opacity = .35;
+        }
+        if (drag) {
+          e.preventDefault();
+          ghost.style.left = (e.clientX - ghost.offsetWidth/2) + 'px'; ghost.style.top = (e.clientY - ghost.offsetHeight/2) + 'px';
+          const t = binAt(e.clientX, e.clientY); $$('.bin', el).forEach(b => b.classList.toggle('hot', b === t));
+        }
       });
-      const end = e => { if (pid !== e.pointerId) return; pid = null; sx = null;
-        if (drag) { const t = binAt(e.clientX, e.clientY); if (ghost) ghost.remove(); ghost = null; c.style.opacity = ''; $$('.bin', el).forEach(b => b.classList.remove('hot'));
-          justDragged = true; setTimeout(() => { justDragged = false; }, 60); if (t) place(c, t.dataset.bin); }
-        drag = false; };
+      const end = e => {
+        if (pid !== e.pointerId) return;
+        const wasDrag = drag, x = e.clientX, y = e.clientY;
+        pid = null; sx = null; drag = false;
+        try { if (c.hasPointerCapture && c.hasPointerCapture(e.pointerId)) c.releasePointerCapture(e.pointerId); } catch(_){}
+        if (wasDrag) {
+          const t = binAt(x, y); clearGhost();
+          if (t) place(c, t.dataset.bin);
+          else if (!c.classList.contains('placed')) select(c);
+        } else if (!c.classList.contains('placed')) {
+          select(c);
+        }
+      };
       c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
     }
-    $$('.bin', el).forEach(b => { const act = () => { if (sel) place(sel, b.dataset.bin); else wig(tray); };
-      b.addEventListener('click', act); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(); } }); });
+    $$('.bin', el).forEach(b => {
+      let fromPointer = false;
+      const act = () => { if (sel) place(sel, b.dataset.bin); else wig(tray); };
+      b.addEventListener('pointerup', () => {
+        fromPointer = true;
+        act();
+        setTimeout(() => { fromPointer = false; }, 500);
+      });
+      b.addEventListener('click', () => { if (fromPointer) { fromPointer = false; return; } act(); });
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(); } });
+    });
     $('.reset', el).addEventListener('click', build);
     build();
   }
@@ -1407,6 +1413,7 @@ R.quiz = s => ({
     function render(){
       if (i >= s.qs.length) { box.innerHTML = `<div class="q">${fmt(tpl(s.final, {s: score, t: s.qs.length}))}</div><div class="row"><button class="btn again">${fmt(U.again)}</button></div>`; confetti(); $('.again', box).addEventListener('click', () => { i = 0; score = 0; render(); }); return; }
       const q = s.qs[i]; let answered = false;
+      box.dataset.qi = String(i);
       box.innerHTML = `<div class="qn">${i+1} / ${s.qs.length}</div><div class="q">${fmt(q.q)}</div><div class="opts">${q.a.map((a,k) => `<button data-k="${k}">${fmt(a)}</button>`).join('')}</div><div class="qfb" aria-live="polite"></div><div class="row nx" style="visibility:hidden"><button class="btn">${fmt(U.nextQ)} →</button></div>`;
       $$('.opts button', box).forEach(b => b.addEventListener('click', () => { if (answered) return; answered = true; const k = +b.dataset.k, ok = k === q.c;
         $$('.opts button', box)[q.c].classList.add('right'); if (!ok) { b.classList.add('wrong'); wig(b); } else { score++; confetti(); bump(b); }
@@ -1423,13 +1430,6 @@ R.books = s => ({
       (b.kids ? `<span class="kidtag">${fmt(s.kidsTag)}</span>` : '') + `<span class="orn emo">📖</span><span class="bt">${fmt(b.t)}</span><span class="ba">${fmt(b.a)}</span>`,
       `<span class="bt">${fmt(b.t)}</span><p>${fmt(b.back)}</p>`, '', b.t + ' — ' + b.a, `--bc:${b.c}`)).join('')}</div>`,
   init(el){ wireFlips(el); }
-});
-
-R.cta = s => ({
-  html: `<div class="cta"><div><h2 class="title">${fmt(s.title)}</h2><p class="lead">${fmt(s.lead)}</p><ul>${s.points.map(p => `<li>${fmt(p)}</li>`).join('')}</ul>
-    <button class="btn curious">${fmt(s.button)}</button><div class="thanksmsg" aria-live="polite"></div></div>
-    <div class="card qr"><div class="box">${fmt(s.qr)}</div><div class="contact">${fmt(s.contact)}</div></div></div>`,
-  init(el){ $('.curious', el).addEventListener('click', () => { $('.thanksmsg', el).innerHTML = fmt(s.thanks); confetti(); }); }
 });
 
 R.closing = s => ({
@@ -1502,8 +1502,10 @@ deck.addEventListener('touchend', e => { if (tx == null) return; const p = e.cha
 window.addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (h) go(h - 1); });
 window.addEventListener('resize', () => { cv.width = innerWidth; cv.height = innerHeight; });
 go((parseInt(location.hash.slice(1), 10) || 1) - 1);
-window.__deck = { go, get cur(){ return cur; }, N };
+window.__deck = { go, get cur(){ return cur; }, N, slides: S };
 })();
 </script>
+<script src="qrcode.js"></script>
+<script src="live.js"></script>
 </body>
 </html>
